@@ -22,6 +22,18 @@ fail). Use a pipe: `cat file | ssh root@ip 'cat > /path'`.
 
 ## Current State (verified 2026-09-23)
 
+> **2026-11-20 板子现状更新（#129/#130）**：同一块板已重刷 **eMMC V1.1.2** 固件
+> （内核 5.10.4-tag-），接 Milk-V 8HD 屏 + GT911 触摸，用于三任务数据采集。
+> **当前 SSH 入口：本机 USB RNDIS 直连 `192.168.42.1`**（root/milkv，Linux 原生支持；
+> 旧 host key 已清除）。66.52 WiFi 当前不可达（50.1 有线已于 2026-12-09 恢复，见下）。
+> **2026-12-09 更新（#248）**：有线 `192.168.50.1` 已恢复（PC `enp2s0` 静态 192.168.50.99/24，
+> 当时不通的真因是网线松动，非固件）。判断网口问题先跑板上 `/root/mdio_mem`（源码
+> `tools/mdio_mem.c`，读 BMSR/ANLPAR）；注意 SIOCGMIIREG 在本板不可用、MDC 分频须为 5。
+> 采集器 `/mnt/system/collector`（源码在 Windows 机 D:/SG2000，**尚未同步到本机**）。
+> **rootfs 未扩容：eMMC 7.3GB 但分区仅 768MB（可用 500MB）**，大量采集前必须扩容。
+> 下文 V2.0.1 时代的 TDL/舵机链路描述仍是有效参考，但板上环境已变，操作前先核实。
+> 采集方案见 `数据采集方案_挂墙三任务.md`，PC 工具链 `tools/collect_tool.py`。
+
 ### Working
 
 - **Full realtime pipeline runs**: `tdl_gesture_kpt_stream` (VI/VPSS → BGR → ROI crop →

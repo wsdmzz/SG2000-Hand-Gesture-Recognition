@@ -39,7 +39,8 @@ for c in $common; do
 done
 
 echo "########## 编译 tdl_gesture_kpt_stream.c (g++) ##########"
-$GXX $CFLAGS -c /home/oooa/Milk-V-Duo/tdl_gesture_kpt_stream.c -o "$OUT/gest_tdl_kpt_stream.o"
+# 主程序用 -O2: 量化/DFL解码/送显拷贝等热循环在 -Os 下明显变慢(#261)
+$GXX $(echo "$CFLAGS" | sed 's/-Os/-O2/') -c /home/oooa/Milk-V-Duo/tdl_gesture_kpt_stream.c -o "$OUT/gest_tdl_kpt_stream.o"
 OBJS="$OBJS $OUT/gest_tdl_kpt_stream.o"
 
 echo "########## 链接 ##########"
